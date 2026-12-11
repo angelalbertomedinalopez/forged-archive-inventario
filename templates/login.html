@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Acceso al Archivo | FORGED ARCHIVE MX{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 78vh;">
+    <div class="col-11 col-sm-9 col-md-6 col-lg-5 col-xl-4">
+        <div class="text-center mb-4">
+            <div class="brand-emblem mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.45rem;">FA</div>
+            <h1 class="font-editorial fs-3 text-white mb-1" style="letter-spacing: 0.16em;">FORGED ARCHIVE</h1>
+            <p class="small text-uppercase mb-0" style="letter-spacing: 0.26em; color: var(--gold-accent);">Private Vault Access</p>
+        </div>
+
+        <div class="archive-panel p-4 p-md-5">
+            <div class="mb-4">
+                <h2 class="h5 fw-semibold text-white mb-1">Iniciar Sesión</h2>
+                <p class="small text-secondary mb-0">Ingresa tus credenciales de curador para administrar el catálogo.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}" autocomplete="off">
+                <div class="mb-3">
+                    <label for="nickname" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Nickname</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-0" style="background: #0b0b0e; border: 1px solid var(--border-subtle) !important; border-right: none !important; color: var(--gold-accent);">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text" class="form-control form-control-archive border-start-0" id="nickname" name="nickname" placeholder="admin" maxlength="15" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-0" style="background: #0b0b0e; border: 1px solid var(--border-subtle) !important; border-right: none !important; color: var(--gold-accent);">
+                            <i class="bi bi-key"></i>
+                        </span>
+                        <input type="password" class="form-control form-control-archive border-start-0" id="password" name="password" placeholder="•••••" maxlength="10" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold w-100 py-2.5 rounded-3">
+                    <i class="bi bi-shield-lock me-2"></i>Entrar a la Bóveda
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center small text-secondary mt-4 mb-0">
+            Acceso restringido a personal autorizado de <span class="text-white">Forged Archive MX</span>.
+        </p>
+    </div>
+</div>
+{% endblock %}

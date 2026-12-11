@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar Pieza' if producto else 'Nueva Pieza' }} | FORGED ARCHIVE MX{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-7">
+        <div class="mb-4">
+            <a href="/productos" class="text-decoration-none small text-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Volver a la Bóveda
+            </a>
+            <div class="mt-2">
+                <span class="small text-uppercase d-block" style="letter-spacing: 0.2em; color: var(--gold-accent);">
+                    {{ 'Actualización de Registro' if producto else 'Alta en Inventario' }}
+                </span>
+                <h1 class="font-editorial h2 text-white mb-0">
+                    {{ 'Editar Pieza ' + producto.clave.strip() if producto else 'Registrar Nueva Pieza' }}
+                </h1>
+            </div>
+        </div>
+
+        <div class="archive-panel p-4 p-md-5">
+            <form method="POST" autocomplete="off">
+                <div class="row g-4">
+                    <div class="col-12 col-sm-5">
+                        <label for="clave" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Clave SKU (6 chars)</label>
+                        <input type="text"
+                               class="form-control form-control-archive font-mono text-uppercase"
+                               id="clave"
+                               name="clave"
+                               maxlength="6"
+                               placeholder="Ej. SUP009"
+                               value="{{ producto.clave.strip() if producto else '' }}"
+                               {% if producto %}readonly{% else %}required{% endif %}>
+                        <div class="form-text text-secondary small">
+                            {{ 'La clave primaria no puede modificarse.' if producto else 'Identificador único de 6 caracteres.' }}
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-7">
+                        <label for="unidad" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Unidad de Medida</label>
+                        {% set u_actual = producto.unidad.strip() if producto else 'PIEZA' %}
+                        <select class="form-select form-select-archive" id="unidad" name="unidad" required>
+                            <option value="PIEZA" {% if u_actual == 'PIEZA' %}selected{% endif %}>PIEZA</option>
+                            <option value="PAR" {% if u_actual == 'PAR' %}selected{% endif %}>PAR</option>
+                            <option value="EQUIPO" {% if u_actual == 'EQUIPO' %}selected{% endif %}>EQUIPO</option>
+                            <option value="SET" {% if u_actual == 'SET' %}selected{% endif %}>SET</option>
+                            <option value="CAJA" {% if u_actual == 'CAJA' %}selected{% endif %}>CAJA</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="descripcion" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Descripción de la Pieza</label>
+                        <input type="text"
+                               class="form-control form-control-archive"
+                               id="descripcion"
+                               name="descripcion"
+                               maxlength="80"
+                               placeholder="Ej. Gorra Supreme Box Logo New Era Black"
+                               value="{{ producto.descripcion if producto else '' }}"
+                               required>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <label for="precio" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Precio Unitario (MXN)</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-0 font-mono" style="background: #0b0b0e; border: 1px solid var(--border-subtle) !important; border-right: none !important; color: var(--gold-accent);">$</span>
+                            {% set precio_limpio = '' %}
+                            {% if producto and producto.precio is not none %}
+                                {% set precio_limpio = producto.precio | string | replace('$', '') | replace(',', '') | trim %}
+                            {% endif %}
+                            <input type="number"
+                                   step="0.01"
+                                   min="0"
+                                   class="form-control form-control-archive border-start-0 font-mono"
+                                   id="precio"
+                                   name="precio"
+                                   placeholder="0.00"
+                                   value="{{ precio_limpio }}"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <label for="existencia" class="form-label small text-uppercase text-secondary" style="letter-spacing: 0.1em;">Existencia en Bóveda</label>
+                        <input type="number"
+                               min="0"
+                               step="1"
+                               class="form-control form-control-archive font-mono"
+                               id="existencia"
+                               name="existencia"
+                               placeholder="0"
+                               value="{{ producto.existencia if producto else '' }}"
+                               required>
+                    </div>
+                </div>
+
+                <hr class="my-4" style="border-color: var(--border-subtle);">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="/productos" class="btn btn-outline-archive px-4">Cancelar</a>
+                    <button type="submit" class="btn btn-gold px-4">
+                        <i class="bi bi-check2-circle me-2"></i>{{ 'Guardar Cambios' if producto else 'Registrar en Bóveda' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
